@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux+ XK0-006 — Study Deck</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+
+  <header class="top">
+    <div class="brand">
+      <h1>Linux+ XK0-006</h1>
+      <span class="prompt">root@study:~#</span>
+      <span class="sub">Mnemonics · Flashcards · Quiz · Exam Sim · Cram</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab" data-view="view-mnemonics">Mnemonics</button>
+      <button class="tab" data-view="view-cards">Flashcards</button>
+      <button class="tab active" data-view="view-quiz">Quiz</button>
+      <button class="tab" data-view="view-exam">Exam Sim</button>
+      <button class="tab" data-view="view-cram">Cram Sheet</button>
+      <button class="tab" data-view="view-plan">Study Plan</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Mnemonics -->
+    <section id="view-mnemonics" class="view">
+      <h2 class="section">Mnemonics</h2>
+      <div id="mnem-grid" class="mnem-grid"></div>
+    </section>
+
+    <!-- Flashcards -->
+    <section id="view-cards" class="view">
+      <h2 class="section">Flashcards (spaced repetition)</h2>
+      <div id="card-stat"></div>
+      <div id="card-stage"></div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="view-quiz" class="view active">
+      <div id="readiness" class="readiness"></div>
+
+      <div id="quiz-setup" class="quiz-setup">
+        <label>Pick the domains to be quizzed on (tap to toggle):</label>
+        <div id="domain-chips" class="chiprow"></div>
+        <div id="quiz-stat"></div>
+        <div class="btnrow">
+          <button id="start-btn" class="btn">Start quiz ▸</button>
+          <button id="resume-btn" class="btn ghost" style="display:none">Resume ▸</button>
+          <button id="weak-btn" class="btn ghost" style="display:none">Drill weak domains</button>
+          <button id="missed-btn" class="btn ghost" style="display:none">Drill missed</button>
+          <button id="trap-btn" class="btn ghost">⚡ Trap drill</button>
+          <button id="notfalse-btn" class="btn ghost">🚫 NOT/FALSE drill</button>
+          <button id="reset-btn" class="btn ghost">Reset progress</button>
+        </div>
+      </div>
+
+      <div id="quiz-run" style="display:none">
+        <div class="qmeta"><span id="q-counter"></span><span id="q-domain" class="dom"></span></div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <div id="qcard" class="qcard"></div>
+        <div class="btnrow">
+          <button id="prev-btn" class="btn ghost">◂ Prev</button>
+          <button id="next-btn" class="btn">Next ▸</button>
+        </div>
+      </div>
+
+      <div id="quiz-result" style="display:none"></div>
+    </section>
+
+    <!-- Exam Sim -->
+    <section id="view-exam" class="view">
+      <div id="exam-setup" class="quiz-setup">
+        <h2 class="section">Exam Simulation (timed)</h2>
+        <label>Number of questions:</label>
+        <div id="exam-count" class="chiprow"></div>
+        <label>Time limit:</label>
+        <div id="exam-time" class="chiprow"></div>
+        <div class="btnrow">
+          <button id="exam-start" class="btn">Start exam ▸</button>
+        </div>
+      </div>
+
+      <div id="exam-run" style="display:none">
+        <div class="qmeta"><span id="exam-counter"></span><span id="exam-clock" class="dom"></span></div>
+        <div class="progress-bar"><div id="exam-fill"></div></div>
+        <div id="exam-card" class="qcard"></div>
+        <div class="btnrow">
+          <button id="exam-prev" class="btn ghost">◂ Prev</button>
+          <button id="exam-flag" class="btn ghost">⚑ Flag</button>
+          <button id="exam-next" class="btn">Next ▸</button>
+          <button id="exam-submit" class="btn" style="display:none">Submit ▸</button>
+        </div>
+        <div id="exam-grid" class="exam-grid"></div>
+      </div>
+
+      <div id="exam-result" style="display:none"></div>
+    </section>
+
+    <!-- Cram Sheet -->
+    <section id="view-cram" class="view">
+      <h2 class="section">Cram Sheet</h2>
+      <div id="cram-doc"></div>
+    </section>
+
+    <!-- Study Plan -->
+    <section id="view-plan" class="view">
+      <h2 class="section">Study Plan</h2>
+      <div id="plan-doc"></div>
+    </section>
+  </main>
+
+  <!-- load order matters: content globals before app.js -->
+  <script src="matrix.js"></script>
+  <script src="data.js"></script>
+  <script src="hints.js"></script>
+  <script src="docs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
